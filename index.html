@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SBAC Math Review: Fractions and Decimal Notation</title>
+<style>
+/* --- PROFESSIONAL THEME --- */
+:root{--p:#2563eb;--pd:#1e40af;--pl:#eff6ff;--a:#fbbf24;--bg:linear-gradient(135deg,#1e3a8a 0%,#3b82f6 50%,#93c5fd 100%);--c:rgba(255,255,255,0.98);--t:#0f172a;--tm:#64748b;--b:#e2e8f0;--ok:#10b981;--okb:#ecfdf5;--wa:#f59e0b;--wab:#fffbeb;--er:#ef4444;--erb:#fef2f2}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t);margin:0;padding:20px;min-height:100vh;display:flex;flex-direction:column;align-items:center;background-attachment:fixed}
+.container{width:100%;max-width:900px;background:var(--c);backdrop-filter:blur(10px);border-radius:16px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.2);overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,0.3);min-height:600px;position:relative}
+
+/* --- VERTICAL FRACTION CSS --- */
+.math-container { font-size: 1.6rem; font-weight: 700; color: var(--t); margin: 25px 0; text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; }
+.num { border-bottom: 2px solid currentColor; padding: 0 4px; line-height: 1.1; }
+.den { padding: 0 4px; line-height: 1.1; }
+.box-sym { display: inline-flex; width: 32px; height: 32px; border: 2px solid var(--t); background: #f8fafc; border-radius: 4px; align-items: center; justify-content: center; font-size: 1rem; color: #94a3b8; }
+
+/* --- TITLE PAGE --- */
+#title-page{padding:40px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;flex:1;animation:fadeIn .5s ease;position:relative;overflow:hidden}
+.main-title{font-size:3.5rem;font-weight:900;color:var(--pd);line-height:1.1;margin-bottom:10px;letter-spacing:-0.03em;z-index:2;position:relative}
+.sub-title{font-size:1.4rem;color:var(--tm);font-weight:500;margin-bottom:60px;max-width:600px;z-index:2;position:relative}
+.start-btn{font-size:1.4rem;padding:22px 60px;border-radius:50px;background:linear-gradient(135deg,var(--p),var(--pd));color:white;border:none;cursor:pointer;box-shadow:0 10px 20px -5px rgba(37,99,235,0.4);transition:all .3s ease;font-weight:800;z-index:2;position:relative}
+.start-btn:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 15px 30px -5px rgba(37,99,235,0.5)}
+.math-decor { position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+.sym { position: absolute; font-weight: 900; color: var(--p); opacity: 0.08; user-select: none; }
+.sym-plus { top: -10%; left: -5%; font-size: 15rem; transform: rotate(-15deg); }
+.sym-minus { top: 10%; right: -5%; font-size: 12rem; transform: rotate(15deg); }
+.sym-mult { bottom: -10%; left: 5%; font-size: 14rem; transform: rotate(10deg); }
+.sym-div { bottom: 10%; right: 10%; font-size: 10rem; transform: rotate(-10deg); }
+
+/* --- HEADER & NAV --- */
+header{background:#fff;padding:25px 40px;border-bottom:1px solid var(--b);display:none;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:1.8rem;font-weight:900;color:var(--pd);letter-spacing:-.02em;text-transform:uppercase;line-height:1;max-width:75%}
+.reset-btn{background:0 0;border:1px solid var(--b);color:var(--tm);padding:8px 16px;border-radius:6px;font-weight:600;cursor:pointer;transition:.2s;white-space:nowrap}
+.reset-btn:hover{background:var(--erb);color:var(--er);border-color:var(--er)}
+.pg-bar{width:100%;height:8px;background:var(--b);display:none}.pg-fill{height:100%;background:linear-gradient(90deg,var(--p),#60a5fa);width:0%;transition:width .4s ease}
+
+/* --- SELECTION SCREEN --- */
+#welcome{padding:60px 40px;text-align:center;display:none}
+.hero-t{font-size:2rem;color:var(--pd);margin-bottom:10px;font-weight:800}.hero-s{color:var(--tm);margin-bottom:50px;font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#fff;border:2px solid var(--b);border-radius:12px;padding:30px;text-align:left;cursor:pointer;transition:.2s}
+.card:hover{border-color:var(--p);background:var(--pl);transform:translateY(-4px);box-shadow:0 10px 15px -3px rgba(37,99,235,0.1)}
+.card h3{margin:0 0 8px;font-size:1.2rem;color:var(--pd);font-weight:800}.card p{margin:0;font-size:.95rem;color:var(--tm)}.icon{font-size:2rem;margin-bottom:15px;display:block}
+
+/* --- NAME ENTRY SCREEN --- */
+#name-entry{padding:80px 40px;text-align:center;display:none;animation:fadeIn .4s ease-out;}
+#student-name-input{width:100%; max-width:350px; text-align:center; font-size:1.3rem; padding:18px; margin-bottom:25px; border:2px solid var(--b); border-radius:8px; outline:0; background:#f8fafc; color:var(--t); font-weight:600;}
+#student-name-input:focus{border-color:var(--p); background:#fff; box-shadow:0 0 0 4px var(--pl);}
+
+/* --- QUIZ --- */
+.q-card{padding:40px;display:none;animation:fadeIn .4s ease-out}.q-card.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;border-bottom:2px solid #f1f5f9;padding-bottom:15px}
+.bdg{font-size:.8rem;font-weight:800;color:var(--p);text-transform:uppercase;background:var(--pl);padding:6px 10px;border-radius:6px}
+.pts{font-size:.8rem;font-weight:700;color:var(--tm);background:#f1f5f9;padding:6px 10px;border-radius:6px}
+
+.q-box{display:flex;flex-direction:column;gap:15px;margin-bottom:28px; padding: 20px; border-radius: 12px; border: 2px solid transparent; transition: all 0.2s;}
+.q-header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; }
+.q-txt{font-size:1.4rem;font-weight:700;color:var(--t);line-height:1.4;}
+.q-img{max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--b); margin-top: 10px;}
+
+.tts-btn {
+    background: #fff; border: 1px solid var(--b); color: var(--p);
+    padding: 6px 14px; border-radius: 20px; cursor: pointer;
+    font-size: 0.9rem; font-weight: 700; display: flex; align-items: center; gap: 6px;
+    transition: all 0.2s; white-space: nowrap; box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    flex-shrink: 0;
+}
+.tts-btn:hover { background: var(--pl); border-color: var(--p); transform: translateY(-1px); box-shadow: 0 4px 6px rgba(0,0,0,0.08); }
+.tts-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+.highlight-active { background-color: var(--wab) !important; border-color: var(--a) !important; box-shadow: 0 0 0 1px var(--a) !important; }
+
+input[type=text]{width:100%;max-width:280px;padding:14px;font-size:1.1rem;border:2px solid var(--b);border-radius:8px;outline:0;background:#f8fafc;color:var(--t);font-weight:500}
+input[type=text]:focus{border-color:var(--p);background:#fff;box-shadow:0 0 0 4px var(--pl)}
+
+.multi-input-group { display: flex; flex-direction: column; gap: 15px; }
+.input-row { display: flex; align-items: center; gap: 15px; }
+.input-label { font-weight: 700; font-size: 1.2rem; color: var(--pd); width: 30px; }
+
+.opts{display:grid;gap:14px}
+.lbl{display:flex;align-items:center;justify-content: space-between; padding:16px 20px;gap:15px;border:2px solid var(--b);border-radius:10px;cursor:pointer;background:#fff;transition:.2s}
+.lbl:hover{border-color:var(--p);background:#f8fafc}
+.lbl:has(input:checked){border-color:var(--p);background:var(--pl);box-shadow:0 0 0 1px var(--p)}
+.lbl-content { display: flex; align-items: center; gap: 15px; flex-grow: 1; }
+
+input[type=radio],input[type=checkbox]{accent-color:var(--p);width:1.25em;height:1.25em;cursor:pointer}
+
+.mx-box{overflow-x:auto;border:2px solid var(--b);border-radius:10px;margin-top:15px}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:16px 20px;border-bottom:1px solid var(--b);text-align:center}
+th{background:#f8fafc;font-weight:700;color:var(--tm);font-size:.9rem;text-transform:uppercase}
+td:first-child{text-align:left;font-weight:600;border-right:1px solid var(--b);background:#fff;width:55%}
+tr.highlight-active td { background-color: var(--wab) !important; border-top: 1px solid var(--a); border-bottom: 1px solid var(--a); }
+
+.fb{margin-top:30px;padding:25px;border-radius:10px;display:none;border-left:6px solid transparent;animation:sd .3s ease;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05)}
+@keyframes sd{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.fb.c{background:var(--okb);border-left-color:var(--ok);color:#064e3b}.fb.p{background:var(--wab);border-left-color:var(--wa);color:#78350f}.fb.i{background:var(--erb);border-left-color:var(--er);color:#7f1d1d}
+.fb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;border-bottom:1px solid rgba(0,0,0,0.1);padding-bottom:10px;font-weight:800;text-transform:uppercase}
+.exp{background:rgba(255,255,255,0.6);padding:15px;border-radius:8px;font-size:1rem;line-height:1.6;border:1px solid rgba(0,0,0,0.08)}
+
+.btn{background:linear-gradient(to bottom,var(--p),var(--pd));color:#fff;border:0;padding:16px;border-radius:8px;font-size:1.1rem;font-weight:700;cursor:pointer;width:100%;margin-top:30px;box-shadow:0 4px 6px rgba(37,99,235,0.3);transition:.2s; display:block;}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 15px rgba(37,99,235,0.4)}
+
+#res{padding:80px 40px;text-align:center;display:none}
+.gr-grid{background:#fff;border:2px solid var(--b);border-radius:16px;padding:40px;margin:40px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;box-shadow:0 10px 15px -3px rgba(0,0,0,0.05)}
+.stat{font-size:3.5rem;font-weight:900;color:var(--t);margin-bottom:8px;line-height:1}.stat-l{font-size:.85rem;font-weight:700;text-transform:uppercase;color:#94a3b8;letter-spacing:.1em}
+.g-a{color:var(--ok)}.g-b{color:var(--p)}.g-c{color:var(--wa)}.g-d{color:var(--er)}
+</style>
+</head>
+<body>
+<div class="container">
+    <div id="title-page">
+        <div class="math-decor">
+            <div class="sym sym-plus" style="top:10%; left:10%; font-size:8rem;">.</div>
+            <div class="sym sym-minus" style="top:50%; right:15%; font-size:10rem;">%</div>
+            <div class="sym sym-mult" style="bottom:15%; left:15%; font-size:12rem;">/</div>
+        </div>
+        <div class="main-title">SBAC MATH REVIEW</div>
+        <div class="sub-title">Fractions & Decimal Notation</div>
+        <button class="start-btn" onclick="enterSite()">Let's Get Started &rarr;</button>
+    </div>
+
+    <header id="main-header">
+        <h1>SBAC Math Review: Fractions & Decimals</h1>
+        <button id="exit-btn" class="reset-btn" onclick="location.reload()">Exit Review</button>
+    </header>
+    <div class="pg-bar" id="pg"><div class="pg-fill" id="fill"></div></div>
+
+    <div id="welcome">
+        <div class="hero-t">Select Practice Set</div>
+        <p class="hero-s">Questions are randomized to prevent memorization.</p>
+        <div class="grid">
+            <div class="card" onclick="goToNameScreen('A')"><span class="icon">📘</span><h3>Set A</h3><p>Original Questions</p></div>
+            <div class="card" onclick="goToNameScreen('B')"><span class="icon">🚀</span><h3>Set B</h3><p>New Numbers (Level 1)</p></div>
+            <div class="card" onclick="goToNameScreen('C')"><span class="icon">⭐</span><h3>Set C</h3><p>New Numbers (Level 2)</p></div>
+        </div>
+    </div>
+
+    <div id="name-entry">
+        <div class="hero-t" id="name-title">You Selected Set A</div>
+        <p class="hero-s">Please enter your full name to begin.</p>
+        <input type="text" id="student-name-input" autocomplete="off" placeholder="First & Last Name">
+        <button class="btn" onclick="startQuiz()" style="max-width:350px; margin: 0 auto;">Start Practice</button>
+    </div>
+
+    <div id="quiz" class="q-card"></div>
+
+    <div id="res">
+        <h2 style="font-size:2.2rem;margin:0 0 10px">Session Complete</h2>
+        <div id="msg" style="color:var(--tm);margin-bottom:30px;font-size:1.2rem"></div>
+        <div class="gr-grid">
+            <div><div class="stat" id="s-pts">0/0</div><div class="stat-l">Points</div></div>
+            <div><div class="stat" id="s-pct">0%</div><div class="stat-l">Score</div></div>
+            <div><div class="stat" id="s-gr">-</div><div class="stat-l">Grade</div></div>
+        </div>
+        <button class="btn" onclick="location.reload()" style="max-width:300px; margin:0 auto;">Return to Menu</button>
+    </div>
+</div>
+
+<script>
+    const speakerIcon = `<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>`;
+
+    // Global variables to store student info
+    let studentName = "";
+    let pendingMode = "";
+    
+    let activeQuestions = [];
+    let currentQ = 0;
+    let earnedPoints = 0;
+    let totalPointsPossible = 0;
+    let currentMode = null;
+    let btnLocked = false;
+    let currentlyHighlighted = null;
+
+    function formatMath(text) {
+        return text.replace(/([\w?□]+)\s*\/\s*([\w?□]+)/g, '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>')
+                   .replace(/box/g, '□');
+    }
+
+    function enterSite() {
+        document.getElementById('title-page').style.display = 'none';
+        document.getElementById('main-header').style.display = 'flex';
+        document.getElementById('welcome').style.display = 'block';
+    }
+
+    function goToNameScreen(mode) {
+        pendingMode = mode;
+        document.getElementById('welcome').style.display = 'none';
+        document.getElementById('name-title').innerText = "You Selected Set " + mode;
+        document.getElementById('name-entry').style.display = 'block';
+        document.getElementById('student-name-input').focus();
+    }
+
+    // SET A: ORIGINAL IMAGES
+    const dataSetA = [
+        { id: 1, type: 'text', text: "Enter the decimal value of the unknown number located at point N.", html: `<img src="assets/1.png" class="q-img">`, answer: ["8.0", "8"], explanation: "The tick marks represent 0.1.<br>7.9 + 0.1 = 8.0." },
+        { id: 2, type: 'text', text: "Enter the unknown number that makes this equation true.", html: `<img src="assets/2.png" class="q-img">`, answer: ["30"], explanation: "3/10 = 30/100." },
+        { id: 3, type: 'rad', text: "Enter the symbol (<, >, or =) that goes in the box.", html: `<img src="assets/3.png" class="q-img">`, options: ["<", ">", "="], answer: 0, explanation: "0.08 < 0.20." },
+        { id: 4, type: 'mat', text: "Determine if each equation is true or false.", html: `<img src="assets/4.png" class="q-img">`, rows: [{ t: "2/10 = 20/100", c: "true" }, { t: "6/10 = 6/100", c: "false" }, { t: "80/100 = 8/10", c: "true" }], explanation: "2/10 = 20/100." },
+        { id: 5, type: 'rad', text: "Which answer choice describes a group of numbers that will always make the comparison true?", html: `<img src="assets/5.png" class="q-img">`, options: ["any number greater than 3", "any number less than 4", "any number greater than 5", "any number less than 6"], answer: 2, explanation: "We need box/10 > 43/100 (0.43). Only numbers > 4.3 work. 'Greater than 5' works safely." },
+        { id: 6, type: 'rad', text: "Enter the symbol (<, >, or =) that goes in the box.", html: `<img src="assets/6.png" class="q-img">`, options: ["<", ">", "="], answer: 2, explanation: "4.5 = 4.50." },
+        { id: 7, type: 'text', text: "Enter a decimal that is equivalent to 38/100.", html: `<img src="assets/7.png" class="q-img">`, answer: ["0.38", ".38"], explanation: "38/100 = 0.38." },
+        { id: 8, type: 'rad', text: "Which expression also represents the total amount?", html: `<img src="assets/8.png" class="q-img">`, options: ["23/10 + 35/10 + 7/10", "23/100 + 35/100 + 7/100", "23/10 + 35/10 + 7/100", "23/100 + 35/100 + 7/10"], answer: 3, explanation: "0.23 + 0.35 + 0.7 = 23/100 + 35/100 + 7/10." },
+        { id: 9, type: 'mat', text: "Determine whether each equation is true or false.", html: `<img src="assets/9.png" class="q-img">`, rows: [{ t: "3/10 = 3/100", c: "false" }, { t: "7/10 = 70/100", c: "true" }, { t: "23/10 = 230/100", c: "true" }], explanation: "Multiply top and bottom by 10 to check." },
+        { id: 10, type: 'mat', text: "Determine if each equation is true or false.", html: `<img src="assets/10.png" class="q-img">`, rows: [{ t: "5/10 = 5.10", c: "false" }, { t: "75/100 = 0.75", c: "true" }, { t: "8/100 = 0.8", c: "false" }], explanation: "5/10 is 0.5." },
+        { id: 11, type: 'text', text: "Enter the unknown fraction that makes this equation true.", html: `<img src="assets/11.png" class="q-img">`, answer: ["40/100", "40 / 100"], explanation: "4/10 = 40/100. 40/100 + 40/100 = 80/100." },
+        { id: 12, type: 'multi-input', text: "Enter q, t, and v.", html: `<img src="assets/12.png" class="q-img">`, labels: ["q", "t", "v"], answers: [["0.42", ".42"], ["0.49", ".49"], ["0.56", ".56"]], explanation: "Start at 0.45. Count 4 marks to the right (0.04). 0.45 + 0.04 = 0.49." },
+        { id: 13, type: 'text', text: "Enter the unknown fraction that makes this equation true.", html: `<img src="assets/13.png" class="q-img">`, answer: ["27/100", "27 / 100"], explanation: "20/100 + 27/100 = 47/100." }
+    ];
+
+    // SET B: NEW NUMBERS (Vertical Fractions & SVG Number Lines)
+    const dataSetB = [
+        { 
+            id: 1, type: 'text', text: "Enter the decimal value of point N located halfway between 3.4 and 3.6.", 
+            html: `<div style="width:100%; overflow-x:auto; margin:20px 0;"><svg width="500" height="80" viewBox="0 0 500 80"><line x1="50" y1="40" x2="450" y2="40" stroke="black" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)"/><line x1="50" y1="35" x2="50" y2="45" stroke="black" stroke-width="2"/><text x="50" y="65" text-anchor="middle">3.4</text><line x1="450" y1="35" x2="450" y2="45" stroke="black" stroke-width="2"/><text x="450" y="65" text-anchor="middle">3.6</text><circle cx="250" cy="40" r="4" fill="black"/><text x="250" y="25" text-anchor="middle" font-weight="bold" font-size="1.2rem">N</text><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="black"/></marker><marker id="arrow-rev" markerWidth="10" markerHeight="10" refX="1" refY="3" orient="auto"><path d="M9,0 L9,6 L0,3 z" fill="black"/></marker></defs></svg></div>`,
+            answer: ["3.5"], explanation: "Halfway between 3.4 and 3.6 is 3.5." 
+        },
+        { 
+            id: 2, type: 'text', text: "Enter the unknown number to make the equation true.", 
+            html: `<div class="math-container"><span class="frac"><span class="num">7</span><span class="den">10</span></span> = <span class="frac"><span class="num">□</span><span class="den">100</span></span></div>`, 
+            answer: ["70"], explanation: "To get from 10 to 100, multiply by 10. So, 7 × 10 = 70." 
+        },
+        { id: 3, type: 'rad', text: "Compare the decimals.", html: `<div class="math-container">0.06 <span class="box-sym">?</span> 0.6</div>`, options: ["<", ">", "="], answer: 0, explanation: "6 hundredths is less than 6 tenths (60 hundredths)." },
+        { id: 4, type: 'mat', text: "Determine if each equation is true or false.", html: "", rows: [{ t: "4/10 = 40/100", c: "true" }, { t: "9/10 = 9/100", c: "false" }, { t: "30/100 = 3/10", c: "true" }], explanation: "Check equivalency." },
+        { 
+            id: 5, type: 'rad', text: "Which group of numbers always makes the comparison true?",
+            html: `<div class="math-container"><span class="frac"><span class="num">65</span><span class="den">100</span></span> < <span class="frac"><span class="num">□</span><span class="den">10</span></span></div>`,
+            options: ["any number greater than 5", "any number greater than 7", "any number less than 6", "any number less than 8"], answer: 1, explanation: "We need the right side to be greater than 0.65. If the box is 6, 6/10 is 0.60, which does not work. Any number greater than 7 is always safe." 
+        },
+        { id: 6, type: 'rad', text: "Compare.", html: `<div class="math-container">7.20 <span class="box-sym">?</span> 7.2</div>`, options: ["<", ">", "="], answer: 2, explanation: "Trailing zeros do not change value." },
+        { id: 7, type: 'text', text: "Enter a decimal equivalent to the fraction.", html: `<div class="math-container"><span class="frac"><span class="num">54</span><span class="den">100</span></span></div>`, answer: ["0.54", ".54"], explanation: "54 hundredths is 0.54." },
+        { id: 8, type: 'rad', text: "Total: 4 dimes and 3 pennies.", html: "", options: ["4/10 + 3/100", "4/100 + 3/100", "4/10 + 3/10"], answer: 0, explanation: "4 dimes = 4/10. 3 pennies = 3/100." },
+        { id: 9, type: 'mat', text: "True or False?", html: "", rows: [{ t: "6/10 = 0.6", c: "true" }, { t: "5/100 = 0.5", c: "false" }, { t: "2.3 = 23/10", c: "true" }], explanation: "5/100 is 0.05." },
+        { id: 10, type: 'mat', text: "True or False?", html: "", rows: [{ t: "7/10 = 7.10", c: "false" }, { t: "0.9 = 90/100", c: "true" }], explanation: "7/10 is 0.7." },
+        { 
+            id: 11, type: 'text', text: "Enter the unknown fraction.", 
+            html: `<div class="math-container"><span class="frac"><span class="num">5</span><span class="den">10</span></span> + <span class="frac"><span class="num">□</span><span class="den">□</span></span> = <span class="frac"><span class="num">95</span><span class="den">100</span></span></div>`,
+            answer: ["45/100"], explanation: "50/100 + 45/100 = 95/100." 
+        },
+        { 
+            id: 12, type: 'multi-input', text: "Use the number line below to identify the values at A, B, and C.", 
+            html: `<div style="width:100%; overflow-x:auto; margin: 20px 0;"><svg width="600" height="100" viewBox="0 0 600 100" style="font-family:sans-serif;"><line x1="50" y1="50" x2="550" y2="50" stroke="black" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" /><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="black" /></marker><marker id="arrow-rev" markerWidth="10" markerHeight="10" refX="1" refY="3" orient="auto"><path d="M9,0 L9,6 L0,3 z" fill="black" /></marker></defs><line x1="50" y1="45" x2="50" y2="55" stroke="black" stroke-width="2"/><text x="50" y="75" text-anchor="middle" font-size="14">0.70</text><line x1="140" y1="45" x2="140" y2="55" stroke="black" stroke-width="2"/><text x="140" y="35" text-anchor="middle" font-size="16" font-weight="bold">A</text><line x1="320" y1="45" x2="320" y2="55" stroke="black" stroke-width="2"/><text x="320" y="35" text-anchor="middle" font-size="16" font-weight="bold">B</text><line x1="410" y1="45" x2="410" y2="55" stroke="black" stroke-width="2"/><text x="410" y="35" text-anchor="middle" font-size="16" font-weight="bold">C</text><line x1="80" y1="48" x2="80" y2="52" stroke="black" stroke-width="1"/><line x1="110" y1="48" x2="110" y2="52" stroke="black" stroke-width="1"/><line x1="170" y1="48" x2="170" y2="52" stroke="black" stroke-width="1"/><line x1="200" y1="48" x2="200" y2="52" stroke="black" stroke-width="1"/><line x1="230" y1="48" x2="230" y2="52" stroke="black" stroke-width="1"/><line x1="260" y1="48" x2="260" y2="52" stroke="black" stroke-width="1"/><line x1="290" y1="48" x2="290" y2="52" stroke="black" stroke-width="1"/><line x1="350" y1="48" x2="350" y2="52" stroke="black" stroke-width="1"/><line x1="380" y1="48" x2="380" y2="52" stroke="black" stroke-width="1"/></svg></div>`, 
+            labels: ["A", "B", "C"], answers: [["0.73", ".73"], ["0.79", ".79"], ["0.82", ".82"]], explanation: "Start at 0.70. 3 marks is +0.03 (0.73). 9 marks is +0.09 (0.79). 12 marks is +0.12 (0.82)." 
+        },
+        { 
+            id: 13, type: 'text', text: "Enter the unknown fraction.", 
+            html: `<div class="math-container"><span class="frac"><span class="num">3</span><span class="den">10</span></span> + <span class="frac"><span class="num">□</span><span class="den">□</span></span> = <span class="frac"><span class="num">52</span><span class="den">100</span></span></div>`,
+            answer: ["22/100"], explanation: "30/100 + 22/100 = 52/100." 
+        }
+    ];
+
+    // SET C: NEW NUMBERS (Level 2)
+    const dataSetC = [
+        { 
+            id: 1, type: 'text', text: "Enter the decimal value of point N.", 
+            html: `<div style="width:100%; overflow-x:auto; margin:20px 0;"><svg width="500" height="80" viewBox="0 0 500 80"><line x1="50" y1="40" x2="450" y2="40" stroke="black" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)"/><line x1="50" y1="35" x2="50" y2="45" stroke="black" stroke-width="2"/><text x="50" y="65" text-anchor="middle">9.2</text><line x1="450" y1="35" x2="450" y2="45" stroke="black" stroke-width="2"/><text x="450" y="65" text-anchor="middle">9.4</text><circle cx="250" cy="40" r="4" fill="black"/><text x="250" y="25" text-anchor="middle" font-weight="bold" font-size="1.2rem">N</text><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="black"/></marker><marker id="arrow-rev" markerWidth="10" markerHeight="10" refX="1" refY="3" orient="auto"><path d="M9,0 L9,6 L0,3 z" fill="black"/></marker></defs></svg></div>`,
+            answer: ["9.3"], explanation: "9.3 is exactly between 9.2 and 9.4." 
+        },
+        { 
+            id: 2, type: 'text', text: "Enter the unknown number.", 
+            html: `<div class="math-container"><span class="frac"><span class="num">9</span><span class="den">10</span></span> = <span class="frac"><span class="num">□</span><span class="den">100</span></span></div>`,
+            answer: ["90"], explanation: "Multiply by 10." 
+        },
+        { id: 3, type: 'rad', text: "Compare.", html: `<div class="math-container">0.5 <span class="box-sym">?</span> 0.45</div>`, options: ["<", ">", "="], answer: 1, explanation: "0.50 is greater than 0.45." },
+        { id: 4, type: 'mat', text: "True or False?", html: "", rows: [{ t: "1/10 = 10/100", c: "true" }, { t: "70/100 = 7/10", c: "true" }, { t: "2/100 = 0.2", c: "false" }], explanation: "2/100 is 0.02." },
+        { 
+            id: 5, type: 'rad', text: "Which group of numbers always makes the comparison true?",
+            html: `<div class="math-container"><span class="frac"><span class="num">89</span><span class="den">100</span></span> < <span class="frac"><span class="num">□</span><span class="den">10</span></span></div>`,
+            options: ["any number greater than 7", "any number greater than 9", "any number less than 10", "any number less than 8"], answer: 1, explanation: "We need the right side to be greater than 0.89. If the box is 8, 8/10 is 0.80, which does not work. Any number greater than 9 is always safe." 
+        },
+        { id: 6, type: 'rad', text: "Compare.", html: `<div class="math-container">1.8 <span class="box-sym">?</span> 1.80</div>`, options: ["<", ">", "="], answer: 2, explanation: "Equivalent." },
+        { id: 7, type: 'text', text: "Enter a decimal equivalent to the fraction.", html: `<div class="math-container"><span class="frac"><span class="num">8</span><span class="den">100</span></span></div>`, answer: ["0.08", ".08"], explanation: "8 hundredths." },
+        { id: 8, type: 'rad', text: "Total: 2 quarters (50c) and 1 nickel (5c).", html: "", options: ["50/100 + 5/100", "2/10 + 1/10", "50/10 + 5/100"], answer: 0, explanation: "55 cents total." },
+        { id: 9, type: 'mat', text: "True or False?", html: "", rows: [{ t: "0.09 = 9/10", c: "false" }, { t: "0.70 = 7/10", c: "true" }], explanation: "0.09 is 9/100." },
+        { id: 10, type: 'mat', text: "True or False?", html: "", rows: [{ t: "3/10 = 0.30", c: "true" }, { t: "40/100 = 0.04", c: "false" }], explanation: "40/100 is 0.40." },
+        { 
+            id: 11, type: 'text', text: "Enter the unknown fraction.", 
+            html: `<div class="math-container"><span class="frac"><span class="num">6</span><span class="den">10</span></span> + <span class="frac"><span class="num">□</span><span class="den">□</span></span> = <span class="frac"><span class="num">83</span><span class="den">100</span></span></div>`,
+            answer: ["23/100"], explanation: "60/100 + 23/100 = 83/100." 
+        },
+        { 
+            id: 12, type: 'multi-input', text: "Use the number line below to identify the values at X, Y, and Z. (Start: 1.20, Step: 0.01)", 
+            html: `<div style="width:100%; overflow-x:auto; margin: 20px 0;"><svg width="600" height="100" viewBox="0 0 600 100" style="font-family:sans-serif;"><line x1="50" y1="50" x2="550" y2="50" stroke="black" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" /><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="black" /></marker><marker id="arrow-rev" markerWidth="10" markerHeight="10" refX="1" refY="3" orient="auto"><path d="M9,0 L9,6 L0,3 z" fill="black" /></marker></defs><line x1="50" y1="45" x2="50" y2="55" stroke="black" stroke-width="2"/><text x="50" y="75" text-anchor="middle" font-size="14">1.20</text><line x1="130" y1="45" x2="130" y2="55" stroke="black" stroke-width="2"/><text x="130" y="35" text-anchor="middle" font-size="16" font-weight="bold">X</text><line x1="210" y1="45" x2="210" y2="55" stroke="black" stroke-width="2"/><text x="210" y="35" text-anchor="middle" font-size="16" font-weight="bold">Y</text><line x1="350" y1="45" x2="350" y2="55" stroke="black" stroke-width="2"/><text x="350" y="35" text-anchor="middle" font-size="16" font-weight="bold">Z</text><line x1="70" y1="48" x2="70" y2="52" stroke="black" stroke-width="1"/><line x1="90" y1="48" x2="90" y2="52" stroke="black" stroke-width="1"/><line x1="110" y1="48" x2="110" y2="52" stroke="black" stroke-width="1"/><line x1="150" y1="48" x2="150" y2="52" stroke="black" stroke-width="1"/><line x1="170" y1="48" x2="170" y2="52" stroke="black" stroke-width="1"/><line x1="190" y1="48" x2="190" y2="52" stroke="black" stroke-width="1"/><line x1="230" y1="48" x2="230" y2="52" stroke="black" stroke-width="1"/><line x1="250" y1="48" x2="250" y2="52" stroke="black" stroke-width="1"/><line x1="270" y1="48" x2="270" y2="52" stroke="black" stroke-width="1"/><line x1="290" y1="48" x2="290" y2="52" stroke="black" stroke-width="1"/><line x1="310" y1="48" x2="310" y2="52" stroke="black" stroke-width="1"/><line x1="330" y1="48" x2="330" y2="52" stroke="black" stroke-width="1"/></svg></div>`, 
+            labels: ["X", "Y", "Z"], answers: [["1.24"], ["1.28"], ["1.35"]], explanation: "Start at 1.20.<br>X (4 marks) = 1.24<br>Y (8 marks) = 1.28<br>Z (15 marks) = 1.35" 
+        },
+        { 
+            id: 13, type: 'text', text: "Enter the unknown fraction.", 
+            html: `<div class="math-container"><span class="frac"><span class="num">1</span><span class="den">10</span></span> + <span class="frac"><span class="num">□</span><span class="den">□</span></span> = <span class="frac"><span class="num">19</span><span class="den">100</span></span></div>`,
+            answer: ["9/100"], explanation: "10/100 + 9/100 = 19/100." 
+        }
+    ];
+
+    function speakText(text, btnElement, containerId) {
+        window.speechSynthesis.cancel();
+        
+        if (currentlyHighlighted) {
+            currentlyHighlighted.classList.remove('highlight-active');
+        }
+
+        let container = null;
+        if (containerId) {
+            container = document.getElementById(containerId);
+        } else if (btnElement) {
+            container = btnElement.closest('.lbl') || 
+                        btnElement.closest('.q-box') || 
+                        btnElement.closest('tr');
+        }
+
+        if (container) {
+            container.classList.add('highlight-active');
+            currentlyHighlighted = container;
+        }
+
+        let spokenText = text;
+        
+        // Smart Fraction Reading
+        spokenText = spokenText.replace(/\b1\/100\b/g, "one hundredth");
+        spokenText = spokenText.replace(/\b1\/10\b/g, "one tenth");
+        spokenText = spokenText.replace(/\b1\/2\b/g, "one half");
+        spokenText = spokenText.replace(/\b1\/4\b/g, "one fourth");
+        spokenText = spokenText.replace(/\b3\/4\b/g, "three fourths");
+        spokenText = spokenText.replace(/(\d+)\/100/g, "$1 hundredths");
+        spokenText = spokenText.replace(/(\d+)\/10/g, "$1 tenths");
+        
+        // Symbols
+        spokenText = spokenText.replace(/÷/g, " divided by ");
+        spokenText = spokenText.replace(/×/g, " times ");
+        spokenText = spokenText.replace(/□/g, " box ");
+        spokenText = spokenText.replace(/=/g, " equals ");
+        spokenText = spokenText.replace(/\+/g, " plus ");
+        spokenText = spokenText.replace(/-/g, " minus ");
+        spokenText = spokenText.replace(/</g, " is less than ");
+        spokenText = spokenText.replace(/>/g, " is greater than ");
+        
+        // Fallback for general fractions
+        spokenText = spokenText.replace(/(\d+)\/(\d+)/g, "$1 over $2");
+
+        const utterance = new SpeechSynthesisUtterance(spokenText);
+        utterance.rate = 1.0; 
+        
+        utterance.onend = () => {
+            if (container) container.classList.remove('highlight-active');
+            currentlyHighlighted = null;
+        };
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // --- RE-ADDED UTILITY FUNCTIONS ---
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function enableExitGuard() { window.onbeforeunload = () => "Are you sure?"; }
+    function disableExitGuard() { window.onbeforeunload = null; }
+    // ----------------------------------
+
+    function startQuiz() {
+        const nameInput = document.getElementById('student-name-input').value.trim();
+        if(nameInput === "") {
+            alert("Please enter your name to continue.");
+            return;
+        }
+        studentName = nameInput;
+
+        try {
+            currentMode = pendingMode;
+            let rawData;
+            if (currentMode === 'A') rawData = dataSetA;
+            else if (currentMode === 'B') rawData = dataSetB;
+            else rawData = dataSetC;
+
+            activeQuestions = shuffleArray(JSON.parse(JSON.stringify(rawData)));
+            
+            currentQ = 0;
+            earnedPoints = 0;
+            
+            totalPointsPossible = activeQuestions.reduce((sum, q) => {
+                if (q.type === 'mat') return sum + q.rows.length;
+                if (q.type === 'chk') return sum + q.answer.length;
+                if (q.type === 'multi-input') return sum + q.answers.length;
+                return sum + 1;
+            }, 0);
+
+            document.getElementById('name-entry').style.display = 'none';
+            document.getElementById('pg').style.display = 'block';
+            document.getElementById('quiz').style.display = 'block';
+            document.getElementById('exit-btn').style.display = 'block';
+            enableExitGuard();
+            
+            renderQuestion();
+        } catch(e) {
+            alert("Error loading quiz: " + e.message);
+        }
+    }
+
+    function renderQuestion() {
+        btnLocked = false;
+        const q = activeQuestions[currentQ];
+        const area = document.getElementById('quiz');
+        area.innerHTML = '';
+
+        const card = document.createElement('div');
+        card.className = 'q-card active';
+
+        let maxPts;
+        if (q.type === 'mat') maxPts = q.rows.length;
+        else if (q.type === 'chk') maxPts = q.answer.length;
+        else if (q.type === 'multi-input') maxPts = q.answers.length;
+        else maxPts = 1;
+
+        // VISIBILITY LOGIC: HIDE TEXT ONLY IF IMAGE PRESENT (SET A)
+        let visibleText = q.text;
+        if (q.html && q.html.includes("<img")) visibleText = "";
+
+        let html = `
+            <div class="meta">
+                <span class="bdg">Set ${currentMode} &bull; Q${currentQ + 1}</span>
+                <span class="pts">${maxPts} Pt${maxPts > 1 ? 's' : ''}</span>
+            </div>
+            
+            <div class="q-box">
+                <div class="q-header-row">
+                    <div class="q-txt">${visibleText}</div>
+                    <button class="tts-btn" onclick="speakText('${q.text.replace(/'/g, "\\'")}', this)">${speakerIcon} Listen</button>
+                </div>`;
+        
+        if (q.html) html += q.html;
+        html += `</div>`;
+
+        // UNIQUE IDs and AUTOCOMPLETE OFF to prevent ghost values
+        if (q.type === 'text') {
+            html += `<input type="text" id="ans-text-${currentQ}" autocomplete="off" placeholder="Type answer...">`;
+        } else if (q.type === 'rad') {
+            let opts = q.options.map((t, i) => ({ txt: t, idx: i }));
+            shuffleArray(opts);
+            html += `<div class="opts">`;
+            opts.forEach((opt) => {
+                html += `
+                <label class="lbl">
+                    <div class="lbl-content">
+                        <input type="radio" name="opt-${currentQ}" value="${opt.idx}"> 
+                        <span>${formatMath(opt.txt)}</span>
+                    </div>
+                    <button class="tts-btn" onclick="speakText('${opt.txt.replace(/'/g, "\\'")}', this)">${speakerIcon} Listen</button>
+                </label>`;
+            });
+            html += `</div>`;
+        } else if (q.type === 'chk') {
+            let opts = q.options.map((t, i) => ({ txt: t, idx: i }));
+            shuffleArray(opts);
+            html += `<div class="opts">`;
+            opts.forEach((opt) => {
+                html += `
+                <label class="lbl">
+                    <div class="lbl-content">
+                        <input type="checkbox" name="chk-${currentQ}" value="${opt.idx}"> 
+                        <span>${formatMath(opt.txt)}</span>
+                    </div>
+                    <button class="tts-btn" onclick="speakText('${opt.txt.replace(/'/g, "\\'")}', this)">${speakerIcon} Listen</button>
+                </label>`;
+            });
+            html += `</div>`;
+        } else if (q.type === 'mat') {
+            let rows = [...q.rows];
+            shuffleArray(rows);
+            html += `<div class="mx-box"><table>
+                <thead><tr><th>Statement</th><th>True</th><th>False</th></tr></thead>
+                <tbody>`;
+            rows.forEach((row, i) => {
+                html += `<tr data-c="${row.c}">
+                    <td>
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span>${formatMath(row.t)}</span>
+                            <button class="tts-btn" onclick="speakText('${row.t.replace(/'/g, "\\'")}', this)">${speakerIcon} Listen</button>
+                        </div>
+                    </td>
+                    <td><input type="radio" name="mx${i}-${currentQ}" value="true"></td>
+                    <td><input type="radio" name="mx${i}-${currentQ}" value="false"></td>
+                </tr>`;
+            });
+            html += `</tbody></table></div>`;
+        } else if (q.type === 'multi-input') {
+            html += `<div class="multi-input-group">`;
+            q.labels.forEach((lbl, i) => {
+                html += `
+                <div class="input-row">
+                    <span class="input-label">${lbl}</span>
+                    <input type="text" id="ans-multi-${currentQ}-${i}" autocomplete="off" placeholder="Value for ${lbl}...">
+                </div>`;
+            });
+            html += `</div>`;
+        }
+
+        html += `<div id="fb" class="fb"></div>`;
+        html += `<button id="sbtn" class="btn" onclick="check()">Submit Answer</button>`;
+        
+        card.innerHTML = html;
+        area.appendChild(card);
+        
+        const pct = ((currentQ) / activeQuestions.length) * 100;
+        document.getElementById('fill').style.width = pct + '%';
+    }
+
+    function check() {
+        if (btnLocked) {
+            if (currentQ < activeQuestions.length - 1) {
+                currentQ++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+            return;
+        }
+
+        const q = activeQuestions[currentQ];
+        let valid = false;
+
+        // --- VALIDATION ---
+        if (q.type === 'text') {
+            if (document.getElementById(`ans-text-${currentQ}`).value.trim().length > 0) valid = true;
+        } else if (q.type === 'rad') {
+            if (document.querySelector(`input[name="opt-${currentQ}"]:checked`)) valid = true;
+        } else if (q.type === 'chk') {
+            if (document.querySelector(`input[name="chk-${currentQ}"]:checked`)) valid = true;
+        } else if (q.type === 'mat') {
+            const rows = document.querySelectorAll('tbody tr');
+            let all = true;
+            rows.forEach((tr, i) => {
+                if (!tr.querySelector(`input[name="mx${i}-${currentQ}"]:checked`)) all = false;
+            });
+            valid = all;
+        } else if (q.type === 'multi-input') {
+            let allFilled = true;
+            q.labels.forEach((_, i) => {
+                if (document.getElementById(`ans-multi-${currentQ}-${i}`).value.trim().length === 0) allFilled = false;
+            });
+            valid = allFilled;
+        }
+
+        if (!valid) {
+            alert("Please answer all parts before submitting.");
+            return;
+        }
+        // ------------------
+
+        const fb = document.getElementById('fb');
+        let pts = 0;
+        let max = 1;
+
+        if (q.type === 'text') {
+            const val = document.getElementById(`ans-text-${currentQ}`).value.trim().replace(/,/g, '');
+            if (q.answer.includes(val)) pts = 1;
+        } else if (q.type === 'rad') {
+            const el = document.querySelector(`input[name="opt-${currentQ}"]:checked`);
+            if (el && parseInt(el.value) === q.answer) pts = 1;
+        } else if (q.type === 'chk') {
+            max = q.answer.length;
+            const els = Array.from(document.querySelectorAll(`input[name="chk-${currentQ}"]:checked`)).map(e => parseInt(e.value));
+            let correctCount = 0;
+            let wrongCount = 0;
+            els.forEach(val => {
+                if (q.answer.includes(val)) correctCount++;
+                else wrongCount++;
+            });
+            pts = Math.max(0, correctCount - wrongCount);
+            
+        } else if (q.type === 'mat') {
+            max = q.rows.length;
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach((tr, i) => {
+                const el = tr.querySelector(`input[name="mx${i}-${currentQ}"]:checked`);
+                if (el && el.value === tr.dataset.c) pts++;
+            });
+        } else if (q.type === 'multi-input') {
+            max = q.answers.length;
+            q.answers.forEach((acceptedAnswers, i) => {
+                const userVal = document.getElementById(`ans-multi-${currentQ}-${i}`).value.trim();
+                if (acceptedAnswers.includes(userVal)) pts++;
+            });
+        }
+
+        earnedPoints += pts;
+
+        fb.style.display = 'block';
+        fb.className = `fb ${pts===max ? 'c' : (pts>0 ? 'p' : 'i')}`;
+        
+        fb.innerHTML = `
+            <div class="fb-head">
+                <span>${pts>0 ? '+'+pts : '0'} Pts &bull; ${pts===max ? 'Correct!' : (pts>0 ? 'Partial Credit' : 'Incorrect')}</span>
+                <button class="tts-btn" onclick="speakText('${q.explanation.replace(/'/g, "\\'").replace(/<br>/g, " ")}')">🔊 Listen</button>
+            </div>
+            <div class="exp">
+                <b>Explanation:</b><br>
+                ${formatMath(q.explanation)}
+            </div>`;
+
+        document.getElementById('sbtn').innerText = (currentQ < activeQuestions.length - 1) ? "Next Question" : "View Results";
+        btnLocked = true;
+    }
+
+    function showResults() {
+        disableExitGuard();
+        document.getElementById('quiz').style.display = 'none';
+        document.getElementById('res').style.display = 'block';
+        document.getElementById('fill').style.width = '100%';
+        document.getElementById('exit-btn').style.display = 'block'; 
+
+        document.getElementById('s-pts').innerText = `${earnedPoints}/${totalPointsPossible}`;
+        const percent = Math.round((earnedPoints / totalPointsPossible) * 100);
+        document.getElementById('s-pct').innerText = `${percent}%`;
+
+        let l = 'F', c = 'g-d', m = "Keep practicing. You can do this!";
+        if (percent >= 90) { l = 'A'; c = 'g-a'; m = "Outstanding work! You've mastered this."; }
+        else if (percent >= 80) { l = 'B'; c = 'g-b'; m = "Great job! You're doing very well."; }
+        else if (percent >= 70) { l = 'C'; c = 'g-c'; m = "Good effort. Review the missed questions."; }
+        else if (percent >= 60) { l = 'D'; c = 'g-d'; m = "You're getting there. Try again!"; }
+
+        const el = document.getElementById('s-gr');
+        el.innerText = l;
+        el.className = `stat ${c}`;
+        document.getElementById('msg').innerText = m;
+
+        // SILENT BACKGROUND SUBMISSION TO GOOGLE FORMS
+        const formattedScore = `${earnedPoints}/${totalPointsPossible} (${percent}%) - ${l}`;
+        const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLScfNASuUk0WQBJgNkPl-QQUKQQqy19qPvlq1ApYVutgySiFXA/formResponse";
+        
+        const formData = new URLSearchParams();
+        formData.append("entry.2114871058", studentName);
+        formData.append("entry.1025442899", "Set " + currentMode);
+        formData.append("entry.478290490", formattedScore);
+
+        fetch(formUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: formData.toString()
+        }).then(() => {
+            console.log("Score submitted quietly!");
+        }).catch((err) => {
+            console.error("Error submitting score", err);
+        });
+    }
+</script>
+</body>
+</html>
